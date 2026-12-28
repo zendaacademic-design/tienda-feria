@@ -22,8 +22,7 @@
 </head>
 <body class="text-gray-800 select-none">
 
-  <!-- PANTALLA DE LOGIN -->
-  <div id="auth-screen" class="fixed inset-0 z-50 bg-white flex flex-col justify-center items-center p-6 hidden">
+  <div id="auth-screen" class="fixed inset-0 z-50 bg-white flex flex-col justify-center items-center p-6">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-orange-100 p-8 text-center">
       <div class="w-24 h-24 mx-auto mb-4 rounded-full temu-gradient flex items-center justify-center shadow-lg">
         <svg class="w-14 h-14 text-white animate-runner" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -49,7 +48,6 @@
     </div>
   </div>
 
-  <!-- APP PRINCIPAL -->
   <div id="main-app" class="hidden">
     <header class="sticky top-0 z-30 bg-white shadow-sm px-3 pt-3 pb-2.5">
       <div class="max-w-5xl mx-auto flex items-center gap-2.5">
@@ -64,7 +62,6 @@
           </div>
           <span class="font-extrabold text-xl text-orange-600 hidden sm:inline">FERIA</span>
         </div>
-
         <div class="relative flex-1">
           <input type="text" id="search-input" placeholder="Buscar productos en Feria..." class="w-full bg-gray-100 text-sm font-medium pl-4 pr-11 py-3 rounded-full border-2 border-orange-500 focus:bg-white outline-none" />
           <button onclick="executeSearch()" class="absolute right-1.5 top-1/2 -translate-y-1/2 temu-gradient text-white p-2 rounded-full">
@@ -72,7 +69,6 @@
           </button>
         </div>
       </div>
-
       <div class="max-w-5xl mx-auto mt-2 flex items-center justify-between text-[11px] text-gray-600 bg-orange-50 px-3 py-1 rounded-lg">
         <span class="font-semibold text-orange-700 flex items-center gap-1">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span id="feed-mode-label">Cargando...</span>
@@ -82,20 +78,13 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-3 pt-3">
-      <!-- INICIO -->
-      <section id="view-home">
-        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
-      </section>
-
-      <!-- CATEGORÍAS -->
+      <section id="view-home"><div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div></section>
       <section id="view-categories" class="hidden">
         <h2 class="text-lg font-extrabold text-gray-900 mb-3">Categorías</h2>
         <div id="category-pills" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4"></div>
         <h3 id="selected-cat-title" class="font-bold text-base text-orange-600 mb-2">Todas</h3>
         <div id="category-products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
       </section>
-
-      <!-- PERFIL + MODO ADMINISTRADOR -->
       <section id="view-profile" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
           <div onclick="handleAdminTap()" class="flex items-center gap-3 cursor-pointer">
@@ -107,61 +96,37 @@
           </div>
           <button onclick="logout()" class="text-xs text-red-500 font-bold border border-red-200 px-3 py-1.5 rounded-lg">Salir</button>
         </div>
-
-        <!-- Panel Administrador -->
         <div id="admin-panel" class="hidden bg-orange-50 border-2 border-orange-300 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="font-extrabold text-orange-800 text-sm">🛠️ Modo Administrador: Subir Producto</h3>
+            <h3 class="font-extrabold text-orange-800 text-sm">Modo Administrador: Subir Producto</h3>
             <button onclick="document.getElementById('admin-panel').classList.add('hidden')" class="text-xs text-gray-500 font-bold">Cerrar</button>
           </div>
           <form id="add-product-form" class="space-y-2.5">
             <input type="text" id="new-prod-id" required placeholder="Código (Ej. GM-12)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
             <input type="text" id="new-prod-title" required placeholder="Nombre del producto" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
             <input type="number" id="new-prod-price" required placeholder="Precio sin puntos (Ej. 25000)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
-            <textarea id="new-prod-desc" rows="2" placeholder="Descripción o reseña del producto (opcional)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white"></textarea>
-            <input type="text" id="new-prod-specs" placeholder="Características separadas por coma (Ej. Recargable, 3 cabezales, Garantía)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
+            <textarea id="new-prod-desc" rows="2" placeholder="Descripción o reseña" class="w-full px-3 py-2 rounded-xl border text-xs bg-white"></textarea>
+            <input type="text" id="new-prod-specs" placeholder="Características separadas por coma" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
             <select id="new-prod-cat" class="w-full px-3 py-2 rounded-xl border text-xs bg-white">
-              <option value="Hogar">Hogar</option>
-              <option value="Tecnología">Tecnología</option>
-              <option value="Ropa y Accesorios">Ropa y Accesorios</option>
-              <option value="Salud y Belleza">Salud y Belleza</option>
-              <option value="Alimentos">Alimentos</option>
-              <option value="Juguetes">Juguetes</option>
-              <option value="Deportes">Deportes</option>
+              <option value="Hogar">Hogar</option><option value="Tecnología">Tecnología</option>
+              <option value="Ropa y Accesorios">Ropa y Accesorios</option><option value="Salud y Belleza">Salud y Belleza</option>
+              <option value="Alimentos">Alimentos</option><option value="Juguetes">Juguetes</option><option value="Deportes">Deportes</option>
             </select>
-            <div>
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">Foto del producto:</label>
-              <input type="file" id="new-prod-file" accept="image/*" class="w-full text-xs bg-white p-1.5 rounded-xl border" />
-            </div>
             <button type="submit" class="w-full temu-gradient text-white font-bold py-2.5 rounded-xl text-xs">Guardar Producto en Feria</button>
           </form>
-          <div id="admin-code-export" class="hidden bg-white p-2.5 rounded-xl border text-[11px] text-gray-700">
-            <p class="font-bold text-orange-700 mb-1">Para que quede para siempre, copia esta línea en tu index.html:</p>
-            <code id="export-snippet" class="block break-all bg-gray-100 p-2 rounded"></code>
-          </div>
         </div>
-
-        <!-- Mensajes -->
         <div class="bg-white rounded-2xl p-4 shadow-sm">
-          <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-2">
-            <i data-lucide="message-square" class="w-4 h-4 text-orange-500"></i> Mensajes
-          </h3>
+          <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-2"><i data-lucide="message-square" class="w-4 h-4 text-orange-500"></i> Mensajes</h3>
           <div class="bg-orange-50 rounded-xl p-3 text-xs text-gray-700 space-y-2">
-            <p>Al solicitar tu pedido se descarga un <b>PDF resumen</b> y se abre WhatsApp al <b>310 412 8986</b> con el detalle y enlaces de tus productos.</p>
+            <p>Al solicitar tu pedido se descarga un <b>PDF resumen</b> y se abre WhatsApp al <b>310 412 8986</b>.</p>
             <a href="https://wa.me/573104128986" target="_blank" class="inline-block bg-green-600 text-white font-bold px-3 py-1.5 rounded-lg">Abrir WhatsApp Asesor</a>
           </div>
         </div>
-
-        <!-- Pedidos -->
         <div class="bg-white rounded-2xl p-4 shadow-sm">
-          <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-3">
-            <i data-lucide="package" class="w-4 h-4 text-orange-500"></i> Mis Pedidos Solicitados
-          </h3>
+          <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-3"><i data-lucide="package" class="w-4 h-4 text-orange-500"></i> Mis Pedidos Solicitados</h3>
           <div id="orders-list" class="space-y-2.5"></div>
         </div>
       </section>
-
-      <!-- CARRITO -->
       <section id="view-cart" class="hidden">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-lg font-extrabold text-gray-900">Carrito</h2>
@@ -182,243 +147,164 @@
       </section>
     </main>
 
-    <!-- BOTÓN FLOTANTE DE CARRITO -->
-    <button onclick="switchTab('cart')" id="fab-cart" aria-label="Ir al carrito"
-      class="fixed bottom-24 right-4 z-40 temu-gradient text-white w-14 h-14 rounded-full shadow-2xl border-2 border-white flex items-center justify-center active:scale-95 transition">
+    <button onclick="switchTab('cart')" id="fab-cart" aria-label="Ir al carrito" class="fixed bottom-24 right-4 z-40 temu-gradient text-white w-14 h-14 rounded-full shadow-2xl border-2 border-white flex items-center justify-center active:scale-95 transition">
       <div class="relative flex items-center justify-center">
         <i data-lucide="shopping-cart" class="w-6 h-6"></i>
         <span id="fab-cart-badge" class="hidden absolute -top-2.5 -right-3 bg-gray-900 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-white">0</span>
       </div>
     </button>
 
-    <!-- BARRA INFERIOR -->
     <nav class="fixed bottom-11 sm:bottom-0 left-0 right-0 bg-white border-t shadow-lg z-40 h-16 rounded-t-2xl sm:rounded-none">
       <div class="max-w-5xl mx-auto h-full grid grid-cols-4 items-center">
-        <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center text-orange-600 font-bold">
-          <i data-lucide="home" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Inicio</span>
-        </button>
-        <button onclick="switchTab('categories')" id="nav-categories" class="flex flex-col items-center justify-center text-gray-500">
-          <i data-lucide="search" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Categorías</span>
-        </button>
-        <button onclick="switchTab('cart')" id="nav-cart" class="relative flex flex-col items-center justify-center text-gray-500">
-          <div class="relative">
-            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
-            <span id="cart-badge" class="hidden absolute -top-1.5 -right-2 bg-orange-600 text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
-          </div>
-          <span class="text-[11px] mt-0.5">Carrito</span>
-        </button>
-        <button onclick="switchTab('profile')" id="nav-profile" class="flex flex-col items-center justify-center text-gray-500">
-          <i data-lucide="user" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Perfil</span>
-        </button>
+        <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center text-orange-600 font-bold"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Inicio</span></button>
+        <button onclick="switchTab('categories')" id="nav-categories" class="flex flex-col items-center justify-center text-gray-500"><i data-lucide="search" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Categorías</span></button>
+        <button onclick="switchTab('cart')" id="nav-cart" class="relative flex flex-col items-center justify-center text-gray-500"><div class="relative"><i data-lucide="shopping-cart" class="w-5 h-5"></i><span id="cart-badge" class="hidden absolute -top-1.5 -right-2 bg-orange-600 text-white text-[10px] font-bold px-1.5 rounded-full">0</span></div><span class="text-[11px] mt-0.5">Carrito</span></button>
+        <button onclick="switchTab('profile')" id="nav-profile" class="flex flex-col items-center justify-center text-gray-500"><i data-lucide="user" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Perfil</span></button>
       </div>
     </nav>
   </div>
 
-  <!-- MODAL / PANTALLA DETALLE DE PRODUCTO -->
-  <div id="product-modal" class="fixed inset-0 z-50 bg-black/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeProductModal(event)">
-    <div id="product-modal-card" class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeProductModal()">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl" onclick="event.stopPropagation()">
       <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b px-4 py-3 flex items-center justify-between">
-        <button onclick="closeProductModal()" class="flex items-center gap-1.5 text-sm font-bold text-gray-700 hover:text-orange-600">
-          <i data-lucide="arrow-left" class="w-5 h-5"></i>
-          <span>Volver</span>
-        </button>
+        <button onclick="closeProductModal()" class="flex items-center gap-1.5 text-sm font-bold text-gray-700"><i data-lucide="arrow-left" class="w-5 h-5"></i><span>Volver</span></button>
         <span id="modal-prod-code" class="text-xs font-extrabold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full"></span>
-        <button onclick="closeProductModal()" class="p-1.5 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200" aria-label="Cerrar">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button onclick="closeProductModal()" class="p-1.5 rounded-full bg-gray-100 text-gray-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-
       <div class="overflow-y-auto flex-1 pb-24">
         <div class="relative bg-gray-50 aspect-square sm:aspect-[4/3] w-full overflow-hidden">
           <img id="modal-prod-img" src="" alt="" class="w-full h-full object-contain bg-white" />
           <span id="modal-prod-cat" class="absolute top-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
         </div>
-
         <div class="p-4 sm:p-5 space-y-4">
           <div>
             <div class="flex items-baseline justify-between gap-3">
               <p id="modal-prod-price" class="text-2xl font-extrabold text-orange-600">$0</p>
-              <span class="text-xs font-semibold text-green-700 bg-green-50 px-2.5 py-1 rounded-full">Disponible para pedido</span>
+              <span class="text-xs font-semibold text-green-700 bg-green-50 px-2.5 py-1 rounded-full">Disponible</span>
             </div>
-            <h2 id="modal-prod-title" class="text-base sm:text-lg font-extrabold text-gray-900 mt-1.5 leading-snug"></h2>
+            <h2 id="modal-prod-title" class="text-base sm:text-lg font-extrabold text-gray-900 mt-1.5"></h2>
           </div>
-
           <div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-3.5">
-            <h3 class="text-xs font-extrabold text-orange-800 uppercase tracking-wide mb-2 flex items-center gap-1.5">
-              <i data-lucide="list-checks" class="w-4 h-4"></i> Características del producto
-            </h3>
+            <h3 class="text-xs font-extrabold text-orange-800 uppercase mb-2">Características</h3>
             <ul id="modal-prod-specs" class="space-y-1.5 text-xs sm:text-sm text-gray-700 list-disc pl-4"></ul>
           </div>
-
           <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-sm space-y-2">
-            <h3 class="text-xs font-extrabold text-gray-900 uppercase tracking-wide flex items-center gap-1.5">
-              <i data-lucide="file-text" class="w-4 h-4 text-orange-500"></i> Descripción y reseña
-            </h3>
-            <p id="modal-prod-desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed"></p>
+            <h3 class="text-xs font-extrabold text-gray-900 uppercase">Descripción</h3>
+            <p id="modal-prod-desc" class="text-xs sm:text-sm text-gray-600"></p>
           </div>
         </div>
       </div>
-
       <div class="sticky bottom-0 z-20 bg-white border-t px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
         <div class="flex items-center gap-2 bg-gray-100 rounded-full px-2.5 py-1.5">
-          <button onclick="changeModalQty(-1)" class="w-7 h-7 font-bold text-gray-700 rounded-full hover:bg-gray-200">-</button>
+          <button onclick="changeModalQty(-1)" class="w-7 h-7 font-bold text-gray-700 rounded-full">-</button>
           <span id="modal-qty" class="text-sm font-extrabold w-5 text-center">1</span>
-          <button onclick="changeModalQty(1)" class="w-7 h-7 font-bold text-orange-600 rounded-full hover:bg-orange-100">+</button>
+          <button onclick="changeModalQty(1)" class="w-7 h-7 font-bold text-orange-600 rounded-full">+</button>
         </div>
-        <button id="modal-add-cart-btn" class="flex-1 temu-gradient text-white font-extrabold py-3 px-5 rounded-full shadow-md flex items-center justify-center gap-2 text-sm active:scale-95 transition">
-          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-          <span>Añadir al carrito</span>
+        <button id="modal-add-cart-btn" class="flex-1 temu-gradient text-white font-extrabold py-3 px-5 rounded-full shadow-md flex items-center justify-center gap-2 text-sm">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i><span>Añadir al carrito</span>
         </button>
       </div>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = "2.0.1";
+    const APP_VERSION = "2.0.5";
     const WHATSAPP_NUMBER = "573104128986";
     const ADMIN_PASS = "feria2026";
 
-    if (localStorage.getItem("feria_app_version") !== APP_VERSION) {
-      localStorage.setItem("feria_app_version", APP_VERSION);
-      if ('caches' in window) caches.keys().then(ns => ns.forEach(n => caches.delete(n)));
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+      if ("caches" in window) caches.keys().then(ns => ns.forEach(n => caches.delete(n))).catch(() => {});
     }
 
-    // =========================================================================
-    // CATÁLOGO DE PRODUCTOS
-    // =========================================================================
     const DEFAULT_CATALOGO = [
-      {
-        id: "GM-566",
-        title: "AFEITADORA RECORTADORA RECARGABLE 3 EN 1 GEEMY GM-566",
-        price: 30000,
-        cat: "Salud y Belleza",
-        img: "img/GM-566.jpg",
-        desc: "Afeitadora y recortadora eléctrica 3 en 1, práctica y recargable para el cuidado personal diario.",
-        specs: ["Recargable", "3 cabezales intercambiables", "Fácil limpieza"]
-      },
-      {
-        id: "GM-1",
-        title: "SET OLLAS CON UTENCILIOS GM-1",
-        price: 50000,
-        cat: "Hogar",
-        img: "img/GM-1.jpg",
-        desc: "Set completo de ollas con utensilios ideales para equipar tu cocina.",
-        specs: ["Material resistente", "Incluye utensilios", "Fácil de lavar"]
-      },
-      {
-        id: "GM-2",
-        title: "RELOJ INTELIGENTE GM-2",
-        price: 25000,
-        cat: "Tecnología",
-        img: "img/GM-2.jpg",
-        desc: "Reloj inteligente con diseño moderno para seguimiento diario y notificaciones.",
-        specs: ["Pantalla táctil", "Notificaciones", "Correa cómoda"]
-      },
-      {
-        id: "GM-3",
-        title: "Set de maquillaje portátil GM-3",
-        price: 47000,
-        cat: "Salud y Belleza",
-        img: "img/GM-3.jpg",
-        desc: "Estuche compacto de maquillaje portátil ideal para llevar a cualquier lugar.",
-        specs: ["Diseño portátil", "Varios tonos", "Ideal para viaje"]
-      },
-      {
-        id: "GM-4",
-        title: "Zapatero 6 niveles con tapa GM-4",
-        price: 58000,
-        cat: "Hogar",
-        img: "img/GM-4.jpg",
-        desc: "Organizador de calzado de 6 niveles con cubierta protectora contra el polvo.",
-        specs: ["6 niveles", "Con tapa protectora", "Fácil armado"]
-      },
-      {
-        id: "GM-5",
-        title: "5 bandas elásticas para ejercicios GM-5",
-        price: 11000,
-        cat: "Deportes",
-        img: "img/GM-5.jpg",
-        desc: "Kit de 5 bandas elásticas de diferentes resistencias para entrenar en casa o gimnasio.",
-        specs: ["5 niveles de resistencia", "Material duradero", "Portátil"]
-      },
-      {
-        id: "GM-6",
-        title: "5 bandas elásticas para ejercicios GM-6",
-        price: 11000,
-        cat: "Deportes",
-        img: "img/GM-6.jpg",
-        desc: "Set de bandas elásticas ideales para estiramiento, tono muscular y rehabilitación.",
-        specs: ["5 bandas incluidas", "Alta elasticidad", "Livianas"]
-      }
+      { id: "GM-566", title: "AFEITADORA RECORTADORA RECARGABLE 3 EN 1 GEEMY GM-566", price: 30000, cat: "Salud y Belleza", img: "img/GM-566.jpg", desc: "Afeitadora y recortadora 3 en 1 recargable.", specs: ["Recargable", "3 cabezales", "Fácil limpieza"] },
+      { id: "GM-1", title: "SET OLLAS CON UTENCILIOS GM-1", price: 50000, cat: "Hogar", img: "img/GM-1.jpg", desc: "Set completo de ollas con utensilios.", specs: ["Resistente", "Incluye utensilios", "Fácil lavado"] },
+      { id: "GM-2", title: "RELOJ INTELIGENTE GM-2", price: 25000, cat: "Tecnología", img: "img/GM-2.jpg", desc: "Reloj inteligente moderno.", specs: ["Pantalla táctil", "Notificaciones", "Cómodo"] },
+      { id: "GM-3", title: "Set de maquillaje portátil GM-3", price: 47000, cat: "Salud y Belleza", img: "img/GM-3.jpg", desc: "Estuche compacto portátil.", specs: ["Portátil", "Varios tonos", "Ideal viaje"] },
+      { id: "GM-4", title: "Zapatero 6 niveles con tapa GM-4", price: 58000, cat: "Hogar", img: "img/GM-4.jpg", desc: "Organizador de 6 niveles con tapa.", specs: ["6 niveles", "Con tapa", "Fácil armado"] },
+      { id: "GM-5", title: "5 bandas elásticas para ejercicios GM-5", price: 11000, cat: "Deportes", img: "img/GM-5.jpg", desc: "Kit de 5 bandas elásticas.", specs: ["5 resistencias", "Duraderas", "Portátiles"] },
+      { id: "GM-6", title: "5 bandas elásticas para ejercicios GM-6", price: 11000, cat: "Deportes", img: "img/GM-6.jpg", desc: "Set de bandas para entrenamiento.", specs: ["5 bandas", "Elásticas", "Livianas"] }
     ];
 
-    // Estado general
-    let customProducts = JSON.parse(localStorage.getItem("feria_custom_products") || "[]");
-    let ALL_PRODUCTS = [...DEFAULT_CATALOGO, ...customProducts];
-    let cart = JSON.parse(localStorage.getItem("feria_cart") || "[]");
-    let orders = JSON.parse(localStorage.getItem("feria_orders") || "[]");
-    let currentUser = JSON.parse(localStorage.getItem("feria_user") || "null");
-    let currentModalProduct = null;
-    let currentModalQty = 1;
-    let adminTapCount = 0;
-    let adminTapTimer = null;
+    function safeJSON(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; } catch { return fallback; }
+    }
 
-    function formatCOP(n) {
-      return "$" + Number(n || 0).toLocaleString("es-CO");
+    let customProducts = safeJSON("feria_custom_products", []);
+    let ALL_PRODUCTS = [...DEFAULT_CATALOGO, ...(Array.isArray(customProducts) ? customProducts : [])];
+    let cart = safeJSON("feria_cart", []);
+    let orders = safeJSON("feria_orders", []);
+    let currentUser = safeJSON("feria_user", null);
+    let currentModalQty = 1, adminTapCount = 0, adminTapTimer = null;
+
+    const formatCOP = n => "$" + Number(n || 0).toLocaleString("es-CO");
+
+    function imgFallback(imgEl, id) {
+      const step = Number(imgEl.dataset.fb || 0);
+      const candidates = [`${id}.jpg`, `${id}.jpeg`, `${id}.webp`, `img/${id}.jpeg`, `img/${id}.webp`, "icon-192.png"];
+      if (step < candidates.length) {
+        imgEl.dataset.fb = String(step + 1);
+        imgEl.src = candidates[step];
+      }
     }
 
     function saveState() {
-      localStorage.setItem("feria_cart", JSON.stringify(cart));
-      localStorage.setItem("feria_orders", JSON.stringify(orders));
-      localStorage.setItem("feria_custom_products", JSON.stringify(customProducts));
+      try {
+        localStorage.setItem("feria_cart", JSON.stringify(cart));
+        localStorage.setItem("feria_orders", JSON.stringify(orders));
+        localStorage.setItem("feria_custom_products", JSON.stringify(customProducts));
+      } catch {}
       updateCartBadges();
     }
 
     function updateCartBadges() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      const b1 = document.getElementById("cart-badge");
-      const b2 = document.getElementById("fab-cart-badge");
-      if (b1) { b1.textContent = totalItems; b1.classList.toggle("hidden", totalItems === 0); }
-      if (b2) { b2.textContent = totalItems; b2.classList.toggle("hidden", totalItems === 0); }
+      const total = cart.reduce((s, i) => s + (i.qty || 1), 0);
+      ["cart-badge", "fab-cart-badge"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = total; el.classList.toggle("hidden", total === 0); }
+      });
     }
 
-    // Login
-    document.getElementById("login-form").addEventListener("submit", (e) => {
+    document.getElementById("login-form").addEventListener("submit", e => {
       e.preventDefault();
       const name = document.getElementById("user-name").value.trim();
       const email = document.getElementById("user-email").value.trim();
       if (!name || !email) return;
       currentUser = { name, email };
-      localStorage.setItem("feria_user", JSON.stringify(currentUser));
+      try { localStorage.setItem("feria_user", JSON.stringify(currentUser)); } catch {}
       initApp();
     });
 
     function logout() {
-      localStorage.removeItem("feria_user");
       currentUser = null;
+      try { localStorage.removeItem("feria_user"); } catch {}
       document.getElementById("main-app").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
     }
 
     function initApp() {
-      if (!currentUser) {
-        document.getElementById("auth-screen").classList.remove("hidden");
+      try {
+        if (!currentUser) {
+          document.getElementById("auth-screen").classList.remove("hidden");
+          document.getElementById("main-app").classList.add("hidden");
+          return;
+        }
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("main-app").classList.remove("hidden");
+        document.getElementById("profile-name").textContent = currentUser.name;
+        document.getElementById("profile-email").textContent = currentUser.email;
+        document.getElementById("profile-avatar").textContent = (currentUser.name || "U").charAt(0).toUpperCase();
+        buildSmartFeed();
+        renderCategoryPills();
+        renderCart();
+        renderOrders();
+        updateCartBadges();
+        if (window.lucide) lucide.createIcons();
+      } catch {
         document.getElementById("main-app").classList.add("hidden");
-        return;
+        document.getElementById("auth-screen").classList.remove("hidden");
       }
-      document.getElementById("auth-screen").classList.add("hidden");
-      document.getElementById("main-app").classList.remove("hidden");
-
-      document.getElementById("profile-name").textContent = currentUser.name;
-      document.getElementById("profile-email").textContent = currentUser.email;
-      document.getElementById("profile-avatar").textContent = currentUser.name.charAt(0).toUpperCase();
-
-      buildSmartFeed();
-      renderCategoryPills();
-      renderCart();
-      renderOrders();
-      updateCartBadges();
-      if (window.lucide) lucide.createIcons();
     }
 
     function switchTab(tab) {
@@ -441,20 +327,17 @@
       return `
         <div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100 cursor-pointer flex flex-col justify-between active:scale-[0.98] transition">
           <div class="relative aspect-square bg-gray-50 overflow-hidden">
-            <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.src='icon-192.png'" class="w-full h-full object-cover" />
+            <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="imgFallback(this,'${p.id}')" class="w-full h-full object-cover" />
             <span class="absolute top-1.5 left-1.5 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${p.id}</span>
           </div>
           <div class="p-2.5 flex-1 flex flex-col justify-between">
             <h3 class="text-xs font-bold text-gray-800 line-clamp-2 leading-tight mb-2">${p.title}</h3>
             <div class="flex items-center justify-between gap-1 mt-auto">
               <span class="text-sm font-extrabold text-orange-600">${formatCOP(p.price)}</span>
-              <button onclick="event.stopPropagation(); addToCart('${p.id}', 1)" class="temu-gradient text-white p-1.5 rounded-full shadow-sm" aria-label="Agregar">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              </button>
+              <button onclick="event.stopPropagation(); addToCart('${p.id}', 1)" class="temu-gradient text-white p-1.5 rounded-full shadow-sm"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     function buildSmartFeed() {
@@ -467,33 +350,17 @@
     function executeSearch() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       switchTab("home");
-      if (!q) {
-        buildSmartFeed();
-        return;
-      }
-      const filtered = ALL_PRODUCTS.filter(p =>
-        p.title.toLowerCase().includes(q) ||
-        p.id.toLowerCase().includes(q) ||
-        p.cat.toLowerCase().includes(q)
-      );
-      document.getElementById("products-grid").innerHTML = filtered.length
-        ? filtered.map(createProductCard).join("")
-        : `<p class="col-span-full text-center text-sm text-gray-500 py-8">No se encontraron productos para "${q}".</p>`;
+      if (!q) return buildSmartFeed();
+      const filtered = ALL_PRODUCTS.filter(p => p.title.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+      document.getElementById("products-grid").innerHTML = filtered.length ? filtered.map(createProductCard).join("") : `<p class="col-span-full text-center text-sm text-gray-500 py-8">Sin resultados para "${q}".</p>`;
       document.getElementById("feed-mode-label").textContent = `Resultados: ${filtered.length}`;
       if (window.lucide) lucide.createIcons();
     }
-
-    document.getElementById("search-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") executeSearch();
-    });
+    document.getElementById("search-input").addEventListener("keydown", e => { if (e.key === "Enter") executeSearch(); });
 
     function renderCategoryPills() {
       const cats = ["Todas", ...new Set(ALL_PRODUCTS.map(p => p.cat))];
-      document.getElementById("category-pills").innerHTML = cats.map(c => `
-        <button onclick="selectCategory('${c}')" class="bg-white border border-orange-200 text-gray-800 text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm hover:bg-orange-50 text-left">
-          ${c}
-        </button>
-      `).join("");
+      document.getElementById("category-pills").innerHTML = cats.map(c => `<button onclick="selectCategory('${c}')" class="bg-white border border-orange-200 text-gray-800 text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm hover:bg-orange-50 text-left">${c}</button>`).join("");
       selectCategory("Todas");
     }
 
@@ -504,12 +371,123 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Modal de detalle
     function openProductModal(id) {
       const p = ALL_PRODUCTS.find(item => item.id === id);
       if (!p) return;
-      currentModalProduct = p;
       currentModalQty = 1;
       document.getElementById("modal-prod-code").textContent = p.id;
-      document.getElementById("modal-prod-img").src = p.img;
-      document.getElementById("modal-prod-
+      const img = document.getElementById("modal-prod-img");
+      img.dataset.fb = "0";
+      img.src = p.img;
+      img.onerror = () => imgFallback(img, p.id);
+      document.getElementById("modal-prod-cat").textContent = p.cat;
+      document.getElementById("modal-prod-price").textContent = formatCOP(p.price);
+      document.getElementById("modal-prod-title").textContent = p.title;
+      document.getElementById("modal-prod-desc").textContent = p.desc || "";
+      document.getElementById("modal-prod-specs").innerHTML = (p.specs || []).map(s => `<li>${s}</li>`).join("");
+      document.getElementById("modal-qty").textContent = "1";
+      document.getElementById("modal-add-cart-btn").onclick = () => { addToCart(p.id, currentModalQty); closeProductModal(); };
+      document.getElementById("product-modal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProductModal() { document.getElementById("product-modal").classList.add("hidden"); }
+    function changeModalQty(d) { currentModalQty = Math.max(1, currentModalQty + d); document.getElementById("modal-qty").textContent = currentModalQty; }
+
+    function addToCart(id, qty) {
+      const ex = cart.find(i => i.id === id);
+      if (ex) { ex.qty += qty; ex.selected = true; } else cart.push({ id, qty, selected: true });
+      saveState(); renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      const bar = document.getElementById("cart-checkout-bar");
+      if (!cart.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-sm text-gray-500 shadow-sm">Tu carrito está vacío.</div>`;
+        bar.classList.add("hidden"); return;
+      }
+      let total = 0, sel = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        const p = ALL_PRODUCTS.find(x => x.id === item.id);
+        if (!p) return "";
+        if (item.selected) { total += p.price * item.qty; sel += item.qty; }
+        return `<div class="bg-white rounded-2xl p-3 shadow-sm flex items-center gap-3">
+          <input type="checkbox" ${item.selected ? "checked" : ""} onchange="toggleCartItem(${idx})" class="w-4 h-4 accent-orange-500" />
+          <img src="${p.img}" onerror="imgFallback(this,'${p.id}')" class="w-16 h-16 rounded-xl object-cover bg-gray-50 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-gray-900 truncate">${p.title}</p>
+            <p class="text-sm font-extrabold text-orange-600">${formatCOP(p.price)}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <button onclick="updateCartQty(${idx},-1)" class="w-6 h-6 bg-gray-100 rounded-full text-xs font-bold">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button onclick="updateCartQty(${idx},1)" class="w-6 h-6 bg-gray-100 rounded-full text-xs font-bold">+</button>
+              <button onclick="removeCartItem(${idx})" class="ml-auto text-[11px] text-red-500 font-bold">Quitar</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      document.getElementById("selected-count").textContent = sel;
+      document.getElementById("selected-total").textContent = formatCOP(total);
+      bar.classList.toggle("hidden", sel === 0);
+    }
+
+    function toggleCartItem(i) { cart[i].selected = !cart[i].selected; saveState(); renderCart(); }
+    function toggleSelectAllCart() { const all = cart.every(i => i.selected); cart.forEach(i => i.selected = !all); saveState(); renderCart(); }
+    function updateCartQty(i, d) { cart[i].qty = Math.max(1, cart[i].qty + d); saveState(); renderCart(); }
+    function removeCartItem(i) { cart.splice(i, 1); saveState(); renderCart(); }
+
+    function solicitarPedidoWhatsApp() {
+      const selected = cart.filter(i => i.selected).map(i => { const p = ALL_PRODUCTS.find(x => x.id === i.id); return p ? { ...p, qty: i.qty } : null; }).filter(Boolean);
+      if (!selected.length) return;
+      const total = selected.reduce((s, i) => s + i.price * i.qty, 0);
+      const fecha = new Date().toLocaleString("es-CO");
+      orders.unshift({ fecha, total, items: selected.map(i => `${i.qty}x ${i.id} - ${i.title}`) });
+      cart = cart.filter(i => !i.selected);
+      saveState(); renderCart(); renderOrders();
+      try {
+        if (window.jspdf?.jsPDF) {
+          const doc = new window.jspdf.jsPDF();
+          doc.text("RESUMEN DE PEDIDO - FERIA", 14, 18);
+          doc.text(`Cliente: ${currentUser.name} (${currentUser.email})`, 14, 28);
+          let y = 38;
+          selected.forEach(i => { doc.text(`${i.qty}x [${i.id}] ${i.title} - ${formatCOP(i.price * i.qty)}`, 14, y); y += 8; });
+          doc.text(`TOTAL: ${formatCOP(total)}`, 14, y + 6);
+          doc.save(`Pedido-Feria-${Date.now()}.pdf`);
+        }
+      } catch {}
+      let msg = `¡Hola! Soy ${currentUser.name}. Quiero solicitar:\n` + selected.map(i => `• ${i.qty}x [${i.id}] ${i.title}`).join("\n") + `\nTotal: ${formatCOP(total)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderOrders() {
+      const el = document.getElementById("orders-list");
+      el.innerHTML = orders.length ? orders.map(o => `<div class="border border-gray-100 rounded-xl p-3 text-xs bg-gray-50"><div class="flex justify-between font-bold mb-1"><span>${o.fecha}</span><span class="text-orange-600">${formatCOP(o.total)}</span></div><p class="text-gray-600">${o.items.join("<br/>")}</p></div>`).join("") : `<p class="text-xs text-gray-500">Aún no has solicitado pedidos.</p>`;
+    }
+
+    function handleAdminTap() {
+      adminTapCount++; clearTimeout(adminTapTimer);
+      adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1500);
+      if (adminTapCount >= 5) { adminTapCount = 0; if (prompt("Contraseña:") === ADMIN_PASS) document.getElementById("admin-panel").classList.remove("hidden"); }
+    }
+
+    document.getElementById("add-product-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("new-prod-id").value.trim();
+      customProducts.push({
+        id,
+        title: document.getElementById("new-prod-title").value.trim(),
+        price: Number(document.getElementById("new-prod-price").value),
+        cat: document.getElementById("new-prod-cat").value,
+        img: `img/${id}.jpg`,
+        desc: document.getElementById("new-prod-desc").value.trim(),
+        specs: document.getElementById("new-prod-specs").value.split(",").map(s => s.trim()).filter(Boolean)
+      });
+      ALL_PRODUCTS = [...DEFAULT_CATALOGO, ...customProducts];
+      saveState(); buildSmartFeed(); renderCategoryPills(); e.target.reset();
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
