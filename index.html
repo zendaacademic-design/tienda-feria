@@ -136,7 +136,7 @@
             <button type="submit" class="w-full temu-gradient text-white font-bold py-2.5 rounded-xl text-xs">Guardar Producto en Feria</button>
           </form>
           <div id="admin-code-export" class="hidden bg-white p-2.5 rounded-xl border text-[11px] text-gray-700">
-            <p class="font-bold text-orange-700 mb-1">Para que quede para siempre en Netlify, copia esta línea en tu index.html:</p>
+            <p class="font-bold text-orange-700 mb-1">Para que quede para siempre, copia esta línea en tu index.html:</p>
             <code id="export-snippet" class="block break-all bg-gray-100 p-2 rounded"></code>
           </div>
         </div>
@@ -214,10 +214,9 @@
     </nav>
   </div>
 
-  <!-- MODAL / PANTALLA DETALLE DE PRODUCTO (ESTILO TEMU) -->
+  <!-- MODAL / PANTALLA DETALLE DE PRODUCTO -->
   <div id="product-modal" class="fixed inset-0 z-50 bg-black/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeProductModal(event)">
     <div id="product-modal-card" class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl" onclick="event.stopPropagation()">
-      <!-- Barra superior tipo Temu -->
       <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b px-4 py-3 flex items-center justify-between">
         <button onclick="closeProductModal()" class="flex items-center gap-1.5 text-sm font-bold text-gray-700 hover:text-orange-600">
           <i data-lucide="arrow-left" class="w-5 h-5"></i>
@@ -229,7 +228,6 @@
         </button>
       </div>
 
-      <!-- Contenido desplazable -->
       <div class="overflow-y-auto flex-1 pb-24">
         <div class="relative bg-gray-50 aspect-square sm:aspect-[4/3] w-full overflow-hidden">
           <img id="modal-prod-img" src="" alt="" class="w-full h-full object-contain bg-white" />
@@ -245,7 +243,6 @@
             <h2 id="modal-prod-title" class="text-base sm:text-lg font-extrabold text-gray-900 mt-1.5 leading-snug"></h2>
           </div>
 
-          <!-- Características -->
           <div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-3.5">
             <h3 class="text-xs font-extrabold text-orange-800 uppercase tracking-wide mb-2 flex items-center gap-1.5">
               <i data-lucide="list-checks" class="w-4 h-4"></i> Características del producto
@@ -253,7 +250,6 @@
             <ul id="modal-prod-specs" class="space-y-1.5 text-xs sm:text-sm text-gray-700 list-disc pl-4"></ul>
           </div>
 
-          <!-- Descripción / Reseña -->
           <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-sm space-y-2">
             <h3 class="text-xs font-extrabold text-gray-900 uppercase tracking-wide flex items-center gap-1.5">
               <i data-lucide="file-text" class="w-4 h-4 text-orange-500"></i> Descripción y reseña
@@ -263,7 +259,6 @@
         </div>
       </div>
 
-      <!-- Barra inferior fija SIEMPRE con botón Añadir al carrito -->
       <div class="sticky bottom-0 z-20 bg-white border-t px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
         <div class="flex items-center gap-2 bg-gray-100 rounded-full px-2.5 py-1.5">
           <button onclick="changeModalQty(-1)" class="w-7 h-7 font-bold text-gray-700 rounded-full hover:bg-gray-200">-</button>
@@ -279,7 +274,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "2.0.0";
+    const APP_VERSION = "2.0.1";
     const WHATSAPP_NUMBER = "573104128986";
     const ADMIN_PASS = "feria2026";
 
@@ -289,7 +284,7 @@
     }
 
     // =========================================================================
-    // CATÁLOGO DE PRODUCTOS — AQUÍ EDITAS "desc" (reseña) Y "specs" (lista)
+    // CATÁLOGO DE PRODUCTOS
     // =========================================================================
     const DEFAULT_CATALOGO = [
       {
@@ -298,8 +293,8 @@
         price: 30000,
         cat: "Salud y Belleza",
         img: "img/GM-566.jpg",
-        desc: "Escribe aquí la descripción o reseña de este producto.",
-        specs: ["Característica 1", "Característica 2", "Característica 3"]
+        desc: "Afeitadora y recortadora eléctrica 3 en 1, práctica y recargable para el cuidado personal diario.",
+        specs: ["Recargable", "3 cabezales intercambiables", "Fácil limpieza"]
       },
       {
         id: "GM-1",
@@ -307,17 +302,17 @@
         price: 50000,
         cat: "Hogar",
         img: "img/GM-1.jpg",
-        desc: "Escribe aquí la descripción o reseña de este producto.",
-        specs: ["Característica 1", "Característica 2", "Característica 3"]
+        desc: "Set completo de ollas con utensilios ideales para equipar tu cocina.",
+        specs: ["Material resistente", "Incluye utensilios", "Fácil de lavar"]
       },
       {
         id: "GM-2",
         title: "RELOJ INTELIGENTE GM-2",
         price: 25000,
-        cat: "Hogar",
+        cat: "Tecnología",
         img: "img/GM-2.jpg",
-        desc: "Escribe aquí la descripción o reseña de este producto.",
-        specs: ["Característica 1", "Característica 2", "Característica 3"]
+        desc: "Reloj inteligente con diseño moderno para seguimiento diario y notificaciones.",
+        specs: ["Pantalla táctil", "Notificaciones", "Correa cómoda"]
       },
       {
         id: "GM-3",
@@ -325,8 +320,8 @@
         price: 47000,
         cat: "Salud y Belleza",
         img: "img/GM-3.jpg",
-        desc: "Escribe aquí la descripción o reseña de este producto.",
-        specs: ["Característica 1", "Característica 2", "Característica 3"]
+        desc: "Estuche compacto de maquillaje portátil ideal para llevar a cualquier lugar.",
+        specs: ["Diseño portátil", "Varios tonos", "Ideal para viaje"]
       },
       {
         id: "GM-4",
@@ -334,22 +329,187 @@
         price: 58000,
         cat: "Hogar",
         img: "img/GM-4.jpg",
-        desc: "Escribe aquí la descripción o reseña de este producto.",
-        specs: ["Característica 1", "Característica 2", "Característica 3"]
+        desc: "Organizador de calzado de 6 niveles con cubierta protectora contra el polvo.",
+        specs: ["6 niveles", "Con tapa protectora", "Fácil armado"]
       },
       {
         id: "GM-5",
         title: "5 bandas elásticas para ejercicios GM-5",
         price: 11000,
-        cat: "Salud y Belleza",
+        cat: "Deportes",
         img: "img/GM-5.jpg",
-        desc: "Escribe aquí la descripción o reseña de este producto.",
-        specs: ["Característica 1", "Característica 2", "Característica 3"]
+        desc: "Kit de 5 bandas elásticas de diferentes resistencias para entrenar en casa o gimnasio.",
+        specs: ["5 niveles de resistencia", "Material duradero", "Portátil"]
       },
       {
         id: "GM-6",
         title: "5 bandas elásticas para ejercicios GM-6",
         price: 11000,
-        cat: "Salud y Belleza",
+        cat: "Deportes",
         img: "img/GM-6.jpg",
-        desc: "Escribe aquí la descripción
+        desc: "Set de bandas elásticas ideales para estiramiento, tono muscular y rehabilitación.",
+        specs: ["5 bandas incluidas", "Alta elasticidad", "Livianas"]
+      }
+    ];
+
+    // Estado general
+    let customProducts = JSON.parse(localStorage.getItem("feria_custom_products") || "[]");
+    let ALL_PRODUCTS = [...DEFAULT_CATALOGO, ...customProducts];
+    let cart = JSON.parse(localStorage.getItem("feria_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("feria_orders") || "[]");
+    let currentUser = JSON.parse(localStorage.getItem("feria_user") || "null");
+    let currentModalProduct = null;
+    let currentModalQty = 1;
+    let adminTapCount = 0;
+    let adminTapTimer = null;
+
+    function formatCOP(n) {
+      return "$" + Number(n || 0).toLocaleString("es-CO");
+    }
+
+    function saveState() {
+      localStorage.setItem("feria_cart", JSON.stringify(cart));
+      localStorage.setItem("feria_orders", JSON.stringify(orders));
+      localStorage.setItem("feria_custom_products", JSON.stringify(customProducts));
+      updateCartBadges();
+    }
+
+    function updateCartBadges() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const b1 = document.getElementById("cart-badge");
+      const b2 = document.getElementById("fab-cart-badge");
+      if (b1) { b1.textContent = totalItems; b1.classList.toggle("hidden", totalItems === 0); }
+      if (b2) { b2.textContent = totalItems; b2.classList.toggle("hidden", totalItems === 0); }
+    }
+
+    // Login
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("user-name").value.trim();
+      const email = document.getElementById("user-email").value.trim();
+      if (!name || !email) return;
+      currentUser = { name, email };
+      localStorage.setItem("feria_user", JSON.stringify(currentUser));
+      initApp();
+    });
+
+    function logout() {
+      localStorage.removeItem("feria_user");
+      currentUser = null;
+      document.getElementById("main-app").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+    }
+
+    function initApp() {
+      if (!currentUser) {
+        document.getElementById("auth-screen").classList.remove("hidden");
+        document.getElementById("main-app").classList.add("hidden");
+        return;
+      }
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("main-app").classList.remove("hidden");
+
+      document.getElementById("profile-name").textContent = currentUser.name;
+      document.getElementById("profile-email").textContent = currentUser.email;
+      document.getElementById("profile-avatar").textContent = currentUser.name.charAt(0).toUpperCase();
+
+      buildSmartFeed();
+      renderCategoryPills();
+      renderCart();
+      renderOrders();
+      updateCartBadges();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchTab(tab) {
+      ["home", "categories", "cart", "profile"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        const nav = document.getElementById("nav-" + t);
+        if (nav) {
+          nav.classList.toggle("text-orange-600", t === tab);
+          nav.classList.toggle("font-bold", t === tab);
+          nav.classList.toggle("text-gray-500", t !== tab);
+        }
+      });
+      if (tab === "cart") renderCart();
+      if (tab === "profile") renderOrders();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function createProductCard(p) {
+      return `
+        <div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100 cursor-pointer flex flex-col justify-between active:scale-[0.98] transition">
+          <div class="relative aspect-square bg-gray-50 overflow-hidden">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.src='icon-192.png'" class="w-full h-full object-cover" />
+            <span class="absolute top-1.5 left-1.5 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${p.id}</span>
+          </div>
+          <div class="p-2.5 flex-1 flex flex-col justify-between">
+            <h3 class="text-xs font-bold text-gray-800 line-clamp-2 leading-tight mb-2">${p.title}</h3>
+            <div class="flex items-center justify-between gap-1 mt-auto">
+              <span class="text-sm font-extrabold text-orange-600">${formatCOP(p.price)}</span>
+              <button onclick="event.stopPropagation(); addToCart('${p.id}', 1)" class="temu-gradient text-white p-1.5 rounded-full shadow-sm" aria-label="Agregar">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSmartFeed() {
+      const shuffled = [...ALL_PRODUCTS].sort(() => Math.random() - 0.5);
+      document.getElementById("products-grid").innerHTML = shuffled.map(createProductCard).join("");
+      document.getElementById("feed-mode-label").textContent = `${shuffled.length} productos disponibles`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function executeSearch() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      switchTab("home");
+      if (!q) {
+        buildSmartFeed();
+        return;
+      }
+      const filtered = ALL_PRODUCTS.filter(p =>
+        p.title.toLowerCase().includes(q) ||
+        p.id.toLowerCase().includes(q) ||
+        p.cat.toLowerCase().includes(q)
+      );
+      document.getElementById("products-grid").innerHTML = filtered.length
+        ? filtered.map(createProductCard).join("")
+        : `<p class="col-span-full text-center text-sm text-gray-500 py-8">No se encontraron productos para "${q}".</p>`;
+      document.getElementById("feed-mode-label").textContent = `Resultados: ${filtered.length}`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById("search-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") executeSearch();
+    });
+
+    function renderCategoryPills() {
+      const cats = ["Todas", ...new Set(ALL_PRODUCTS.map(p => p.cat))];
+      document.getElementById("category-pills").innerHTML = cats.map(c => `
+        <button onclick="selectCategory('${c}')" class="bg-white border border-orange-200 text-gray-800 text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm hover:bg-orange-50 text-left">
+          ${c}
+        </button>
+      `).join("");
+      selectCategory("Todas");
+    }
+
+    function selectCategory(cat) {
+      document.getElementById("selected-cat-title").textContent = cat;
+      const list = cat === "Todas" ? ALL_PRODUCTS : ALL_PRODUCTS.filter(p => p.cat === cat);
+      document.getElementById("category-products-grid").innerHTML = list.map(createProductCard).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Modal de detalle
+    function openProductModal(id) {
+      const p = ALL_PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      currentModalProduct = p;
+      currentModalQty = 1;
+      document.getElementById("modal-prod-code").textContent = p.id;
+      document.getElementById("modal-prod-img").src = p.img;
+      document.getElementById("modal-prod-
