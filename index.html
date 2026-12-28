@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Feria - Tu Tienda Online</title>
+  <meta name="theme-color" content="#fb7701" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f4f6; padding-bottom: 136px; }
+    .temu-gradient { background: linear-gradient(135deg, #fb7701 0%, #ff4d00 100%); }
+    @keyframes runCart { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+    .animate-runner { animation: runCart 0.8s infinite ease-in-out; }
+  </style>
+</head>
+<body class="text-gray-800 select-none">
+
+  <!-- PANTALLA DE LOGIN -->
+  <div id="auth-screen" class="fixed inset-0 z-50 bg-white flex flex-col justify-center items-center p-6 hidden">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-orange-100 p-8 text-center">
+      <div class="w-24 h-24 mx-auto mb-4 rounded-full temu-gradient flex items-center justify-center shadow-lg">
+        <svg class="w-14 h-14 text-white animate-runner" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="20" cy="14" r="5" fill="white" stroke="none"/>
+          <path d="M18 22 L14 34 L8 46" /><path d="M14 34 L24 40 L22 50" /><path d="M18 24 L30 28" />
+          <path d="M28 24 L34 24 L38 40 L54 40 L58 28 L35 28" />
+          <circle cx="40" cy="46" r="3" fill="white"/><circle cx="52" cy="46" r="3" fill="white"/>
+        </svg>
+      </div>
+      <h1 class="text-3xl font-extrabold text-gray-900">FERIA</h1>
+      <p class="text-sm text-gray-500 mt-1 mb-6">Crea tu cuenta con tu correo y empieza a comprar</p>
+      <form id="login-form" class="space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Tu Nombre</label>
+          <input type="text" id="user-name" required placeholder="Ej. Valentina" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Correo Electrónico</label>
+          <input type="email" id="user-email" required placeholder="tucorreo@ejemplo.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 outline-none" />
+        </div>
+        <button type="submit" class="w-full temu-gradient text-white font-bold py-3.5 rounded-xl shadow-lg">Entrar a Feria</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPAL -->
+  <div id="main-app" class="hidden">
+    <header class="sticky top-0 z-30 bg-white shadow-sm px-3 pt-3 pb-2.5">
+      <div class="max-w-5xl mx-auto flex items-center gap-2.5">
+        <div onclick="switchTab('home')" class="flex items-center gap-1.5 cursor-pointer shrink-0">
+          <div class="w-10 h-10 rounded-xl temu-gradient flex items-center justify-center">
+            <svg class="w-6 h-6 text-white animate-runner" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="20" cy="14" r="5" fill="white" stroke="none"/>
+              <path d="M18 22 L14 34 L8 46" /><path d="M14 34 L24 40 L22 50" /><path d="M18 24 L30 28" />
+              <path d="M28 24 L34 24 L38 40 L54 40 L58 28 L35 28" />
+              <circle cx="40" cy="46" r="3" fill="white"/><circle cx="52" cy="46" r="3" fill="white"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-xl text-orange-600 hidden sm:inline">FERIA</span>
+        </div>
+
+        <div class="relative flex-1">
+          <input type="text" id="search-input" placeholder="Buscar productos en Feria..." class="w-full bg-gray-100 text-sm font-medium pl-4 pr-11 py-3 rounded-full border-2 border-orange-500 focus:bg-white outline-none" />
+          <button onclick="executeSearch()" class="absolute right-1.5 top-1/2 -translate-y-1/2 temu-gradient text-white p-2 rounded-full">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto mt-2 flex items-center justify-between text-[11px] text-gray-600 bg-orange-50 px-3 py-1 rounded-lg">
+        <span class="font-semibold text-orange-700 flex items-center gap-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span id="feed-mode-label">Cargando...</span>
+        </span>
+        <button onclick="buildSmartFeed()" class="text-orange-600 font-bold underline">Mezclar orden</button>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 pt-3">
+      <!-- INICIO -->
+      <section id="view-home">
+        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+      </section>
+
+      <!-- CATEGORÍAS -->
+      <section id="view-categories" class="hidden">
+        <h2 class="text-lg font-extrabold text-gray-900 mb-3">Categorías</h2>
+        <div id="category-pills" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4"></div>
+        <h3 id="selected-cat-title" class="font-bold text-base text-orange-600 mb-2">Todas</h3>
+        <div id="category-products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+      </section>
+
+      <!-- PERFIL + MODO ADMINISTRADOR -->
+      <section id="view-profile" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div onclick="handleAdminTap()" class="flex items-center gap-3 cursor-pointer">
+            <div class="w-12 h-12 rounded-full temu-gradient text-white font-bold text-xl flex items-center justify-center" id="profile-avatar">U</div>
+            <div>
+              <h2 class="font-extrabold text-gray-900" id="profile-name">Usuario</h2>
+              <p class="text-xs text-gray-500" id="profile-email">correo@ejemplo.com</p>
+            </div>
+          </div>
+          <button onclick="logout()" class="text-xs text-red-500 font-bold border border-red-200 px-3 py-1.5 rounded-lg">Salir</button>
+        </div>
+
+        <!-- Panel Administrador -->
+        <div id="admin-panel" class="hidden bg-orange-50 border-2 border-orange-300 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-orange-800 text-sm">🛠️ Modo Administrador: Subir Producto</h3>
+            <button onclick="document.getElementById('admin-panel').classList.add('hidden')" class="text-xs text-gray-500 font-bold">Cerrar</button>
+          </div>
+          <form id="add-product-form" class="space-y-2.5">
+            <input type="text" id="new-prod-id" required placeholder="Código (Ej. GM-12)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
+            <input type="text" id="new-prod-title" required placeholder="Nombre del producto" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
+            <input type="number" id="new-prod-price" required placeholder="Precio sin puntos (Ej. 25000)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
+            <textarea id="new-prod-desc" rows="2" placeholder="Descripción o reseña del producto (opcional)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white"></textarea>
+            <input type="text" id="new-prod-specs" placeholder="Características separadas por coma (Ej. Recargable, 3 cabezales, Garantía)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
+            <select id="new-prod-cat" class="w-full px-3 py-2 rounded-xl border text-xs bg-white">
+              <option value="Hogar">Hogar</option>
+              <option value="Tecnología">Tecnología</option>
+              <option value="Ropa y Accesorios">Ropa y Accesorios</option>
+              <option value="Salud y Belleza">Salud y Belleza</option>
+              <option value="Alimentos">Alimentos</option>
+              <option value="Juguetes">Juguetes</option>
+              <option value="Deportes">Deportes</option>
+            </select>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Foto del producto:</label>
+              <input type="file" id="new-prod-file" accept="image/*" class="w-full text-xs bg-white p-1.5 rounded-xl border" />
+            </div>
+            <button type="submit" class="w-full temu-gradient text-white font-bold py-2.5 rounded-xl text-xs">Guardar Producto en Feria</button>
+          </form>
+          <div id="admin-code-export" class="hidden bg-white p-2.5 rounded-xl border text-[11px] text-gray-700">
+            <p class="font-bold text-orange-700 mb-1">Para que quede para siempre en Netlify, copia esta línea en tu index.html:</p>
+            <code id="export-snippet" class="block break-all bg-gray-100 p-2 rounded"></code>
+          </div>
+        </div>
+
+        <!-- Mensajes -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm">
+          <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-2">
+            <i data-lucide="message-square" class="w-4 h-4 text-orange-500"></i> Mensajes
+          </h3>
+          <div class="bg-orange-50 rounded-xl p-3 text-xs text-gray-700 space-y-2">
+            <p>Al solicitar tu pedido se descarga un <b>PDF resumen</b> y se abre WhatsApp al <b>310 412 8986</b> con el detalle y enlaces de tus productos.</p>
+            <a href="https://wa.me/573104128986" target="_blank" class="inline-block bg-green-600 text-white font-bold px-3 py-1.5 rounded-lg">Abrir WhatsApp Asesor</a>
+          </div>
+        </div>
+
+        <!-- Pedidos -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm">
+          <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-3">
+            <i data-lucide="package" class="w-4 h-4 text-orange-500"></i> Mis Pedidos Solicitados
+          </h3>
+          <div id="orders-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- CARRITO -->
+      <section id="view-cart" class="hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-extrabold text-gray-900">Carrito</h2>
+          <button onclick="toggleSelectAllCart()" class="text-xs font-bold text-orange-600">Seleccionar todos</button>
+        </div>
+        <div id="cart-items-container" class="space-y-2.5 mb-24"></div>
+        <div id="cart-checkout-bar" class="fixed bottom-28 sm:bottom-16 left-0 right-0 bg-white border-t p-3 shadow-lg z-20 hidden">
+          <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] text-gray-500">Seleccionado (<span id="selected-count">0</span>)</p>
+              <p class="text-lg font-extrabold text-orange-600" id="selected-total">$0</p>
+            </div>
+            <button onclick="solicitarPedidoWhatsApp()" class="temu-gradient text-white font-bold px-4 py-3 rounded-full shadow-md flex items-center gap-2 text-xs sm:text-sm">
+              <i data-lucide="send" class="w-4 h-4"></i> Solicitar Pedido
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTÓN FLOTANTE DE CARRITO -->
+    <button onclick="switchTab('cart')" id="fab-cart" aria-label="Ir al carrito"
+      class="fixed bottom-24 right-4 z-40 temu-gradient text-white w-14 h-14 rounded-full shadow-2xl border-2 border-white flex items-center justify-center active:scale-95 transition">
+      <div class="relative flex items-center justify-center">
+        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+        <span id="fab-cart-badge" class="hidden absolute -top-2.5 -right-3 bg-gray-900 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full border border-white">0</span>
+      </div>
+    </button>
+
+    <!-- BARRA INFERIOR -->
+    <nav class="fixed bottom-11 sm:bottom-0 left-0 right-0 bg-white border-t shadow-lg z-40 h-16 rounded-t-2xl sm:rounded-none">
+      <div class="max-w-5xl mx-auto h-full grid grid-cols-4 items-center">
+        <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center text-orange-600 font-bold">
+          <i data-lucide="home" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Inicio</span>
+        </button>
+        <button onclick="switchTab('categories')" id="nav-categories" class="flex flex-col items-center justify-center text-gray-500">
+          <i data-lucide="search" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Categorías</span>
+        </button>
+        <button onclick="switchTab('cart')" id="nav-cart" class="relative flex flex-col items-center justify-center text-gray-500">
+          <div class="relative">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            <span id="cart-badge" class="hidden absolute -top-1.5 -right-2 bg-orange-600 text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+          </div>
+          <span class="text-[11px] mt-0.5">Carrito</span>
+        </button>
+        <button onclick="switchTab('profile')" id="nav-profile" class="flex flex-col items-center justify-center text-gray-500">
+          <i data-lucide="user" class="w-5 h-5"></i><span class="text-[11px] mt-0.5">Perfil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL / PANTALLA DETALLE DE PRODUCTO (ESTILO TEMU) -->
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/60 hidden flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeProductModal(event)">
+    <div id="product-modal-card" class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+      <!-- Barra superior tipo Temu -->
+      <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b px-4 py-3 flex items-center justify-between">
+        <button onclick="closeProductModal()" class="flex items-center gap-1.5 text-sm font-bold text-gray-700 hover:text-orange-600">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span>Volver</span>
+        </button>
+        <span id="modal-prod-code" class="text-xs font-extrabold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full"></span>
+        <button onclick="closeProductModal()" class="p-1.5 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200" aria-label="Cerrar">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Contenido desplazable -->
+      <div class="overflow-y-auto flex-1 pb-24">
+        <div class="relative bg-gray-50 aspect-square sm:aspect-[4/3] w-full overflow-hidden">
+          <img id="modal-prod-img" src="" alt="" class="w-full h-full object-contain bg-white" />
+          <span id="modal-prod-cat" class="absolute top-3 left-3 bg-black/70 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <div>
+            <div class="flex items-baseline justify-between gap-3">
+              <p id="modal-prod-price" class="text-2xl font-extrabold text-orange-600">$0</p>
+              <span class="text-xs font-semibold text-green-700 bg-green-50 px-2.5 py-1 rounded-full">Disponible para pedido</span>
+            </div>
+            <h2 id="modal-prod-title" class="text-base sm:text-lg font-extrabold text-gray-900 mt-1.5 leading-snug"></h2>
+          </div>
+
+          <!-- Características -->
+          <div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-3.5">
+            <h3 class="text-xs font-extrabold text-orange-800 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+              <i data-lucide="list-checks" class="w-4 h-4"></i> Características del producto
+            </h3>
+            <ul id="modal-prod-specs" class="space-y-1.5 text-xs sm:text-sm text-gray-700 list-disc pl-4"></ul>
+          </div>
+
+          <!-- Descripción / Reseña -->
+          <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-sm space-y-2">
+            <h3 class="text-xs font-extrabold text-gray-900 uppercase tracking-wide flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-orange-500"></i> Descripción y reseña
+            </h3>
+            <p id="modal-prod-desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra inferior fija SIEMPRE con botón Añadir al carrito -->
+      <div class="sticky bottom-0 z-20 bg-white border-t px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-2 bg-gray-100 rounded-full px-2.5 py-1.5">
+          <button onclick="changeModalQty(-1)" class="w-7 h-7 font-bold text-gray-700 rounded-full hover:bg-gray-200">-</button>
+          <span id="modal-qty" class="text-sm font-extrabold w-5 text-center">1</span>
+          <button onclick="changeModalQty(1)" class="w-7 h-7 font-bold text-orange-600 rounded-full hover:bg-orange-100">+</button>
+        </div>
+        <button id="modal-add-cart-btn" class="flex-1 temu-gradient text-white font-extrabold py-3 px-5 rounded-full shadow-md flex items-center justify-center gap-2 text-sm active:scale-95 transition">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span>Añadir al carrito</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APP_VERSION = "2.0.0";
+    const WHATSAPP_NUMBER = "573104128986";
+    const ADMIN_PASS = "feria2026";
+
+    if (localStorage.getItem("feria_app_version") !== APP_VERSION) {
+      localStorage.setItem("feria_app_version", APP_VERSION);
+      if ('caches' in window) caches.keys().then(ns => ns.forEach(n => caches.delete(n)));
+    }
+
+    // =========================================================================
+    // CATÁLOGO DE PRODUCTOS — AQUÍ EDITAS "desc" (reseña) Y "specs" (lista)
+    // =========================================================================
+    const DEFAULT_CATALOGO = [
+      {
+        id: "GM-566",
+        title: "AFEITADORA RECORTADORA RECARGABLE 3 EN 1 GEEMY GM-566",
+        price: 30000,
+        cat: "Salud y Belleza",
+        img: "img/GM-566.jpg",
+        desc: "Escribe aquí la descripción o reseña de este producto.",
+        specs: ["Característica 1", "Característica 2", "Característica 3"]
+      },
+      {
+        id: "GM-1",
+        title: "SET OLLAS CON UTENCILIOS GM-1",
+        price: 50000,
+        cat: "Hogar",
+        img: "img/GM-1.jpg",
+        desc: "Escribe aquí la descripción o reseña de este producto.",
+        specs: ["Característica 1", "Característica 2", "Característica 3"]
+      },
+      {
+        id: "GM-2",
+        title: "RELOJ INTELIGENTE GM-2",
+        price: 25000,
+        cat: "Hogar",
+        img: "img/GM-2.jpg",
+        desc: "Escribe aquí la descripción o reseña de este producto.",
+        specs: ["Característica 1", "Característica 2", "Característica 3"]
+      },
+      {
+        id: "GM-3",
+        title: "Set de maquillaje portátil GM-3",
+        price: 47000,
+        cat: "Salud y Belleza",
+        img: "img/GM-3.jpg",
+        desc: "Escribe aquí la descripción o reseña de este producto.",
+        specs: ["Característica 1", "Característica 2", "Característica 3"]
+      },
+      {
+        id: "GM-4",
+        title: "Zapatero 6 niveles con tapa GM-4",
+        price: 58000,
+        cat: "Hogar",
+        img: "img/GM-4.jpg",
+        desc: "Escribe aquí la descripción o reseña de este producto.",
+        specs: ["Característica 1", "Característica 2", "Característica 3"]
+      },
+      {
+        id: "GM-5",
+        title: "5 bandas elásticas para ejercicios GM-5",
+        price: 11000,
+        cat: "Salud y Belleza",
+        img: "img/GM-5.jpg",
+        desc: "Escribe aquí la descripción o reseña de este producto.",
+        specs: ["Característica 1", "Característica 2", "Característica 3"]
+      },
+      {
+        id: "GM-6",
+        title: "5 bandas elásticas para ejercicios GM-6",
+        price: 11000,
+        cat: "Salud y Belleza",
+        img: "img/GM-6.jpg",
+        desc: "Escribe aquí la descripción
